@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 6/7 mục đạt. Chưa đạt mục kiểm tra kết quả mong đợi ở tiêu chí 7 ("ra đúng các việc của Hà" chưa nêu mã việc cụ thể) và thiếu trường hợp biên khoảng trắng thừa.
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Tự sửa tay sau khi đối chiếu với requester-notes.md, LOG.md mục 2 và đếm tay trên data/tasks.json: (1) Sửa tiêu chí lọc assignee_id=3 từ câu mơ hồ thành kết quả cụ thể việc #1, #5; (2) Bổ sung trường hợp biên khoảng trắng thừa đầu/cuối/giữa (q=%20%20đăng%20%20%20nhập%20%20 → #1, #5; q=%20%20%20 → đủ 6 việc) và bổ sung quy tắc khoảng trắng thừa vào mục Cách tìm và lọc đã chốt; (3) Sửa lọc theo khoảng hạn thành bỏ việc chưa đặt hạn (due_date: null) theo lời chị Linh: due_from=2026-12-10&due_to=2026-12-14 → #2, #3, #5 (bỏ #4), due_to=2026-12-31 → #1, #2, #3, #5, #6 (bỏ #4), thêm due_from=2026-12-14 → #3, #6 và kết hợp assignee_id=2 với khoảng hạn → #2, #3; (4) Sửa tham số lạ assignee=3 từ HTTP 200 sang HTTP 400 mã INVALID_QUERY theo lời Hà; (5) Sửa các chỗ ghi sai nguồn ở mục Cách tìm và lọc đã chốt (tách "đổi đ thành d" là đề xuất của agent Nam đồng ý thay vì lời Hà; sửa nguồn lọc bỏ việc chưa đặt hạn là lời chị Linh và báo lỗi tham số lạ là lời Hà); (6) Thêm tiêu chí q=Bình → [] kiểm chứng không tìm theo tên người phụ trách và đổi trạng thái spec sang "đã duyệt".
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt (đủ 7/7 loại trường hợp biên: chữ hoa/chữ thường, gõ không dấu, khoảng trắng thừa, tham số rỗng, tham số lạ, kết hợp nhiều bộ lọc, không có kết quả). Đã duyệt spec, sẵn sàng commit.
 
 ## 4. Lập plan
 
